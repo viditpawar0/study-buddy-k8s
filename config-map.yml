@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-map
+  namespace: study-buddy
+data:
+  EUREKA_CLIENT_ENABLED: "false"
+  SPRING_DATASOURCE_USERNAME: springboot
+  SPRING_DATASOURCE_PASSWORD: boot
+  SPRING_AI_OPENAI_BASE_URL: http://host.docker.internal:1234
+  SPRING_AI_OPENAI_CHAT_OPTIONS_MODEL: ai/gemma3
+  SPRING_AI_OPENAI_API_KEY: not-required
+  SPRING_CLOUD_CONFIG_ENABLED: "false"
+  SPRING_CLOUD_AWS_ENDPOINT: http://host.docker.internal:4566
+  SPRING_CLOUD_AWS_S3_PATH_STYLE_ACCESS_ENABLED: "true"
+  SPRING_CLOUD_AWS_REGION_STATIC: not-required
+  SPRING_CLOUD_AWS_CREDENTIALS_ACCESSKEY: not-required
+  SPRING_CLOUD_AWS_CREDENTIALS_SECRETKEY: not-required

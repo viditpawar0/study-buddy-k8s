@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: topic-trainer
+  namespace: study-buddy
+spec:
+  selector:
+    app: topic-trainer
+  ports:
+  - port: 8080

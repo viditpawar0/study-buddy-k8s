@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: topic-trainer
+  namespace: study-buddy
+spec:
+  selector:
+    matchLabels:
+      app: topic-trainer
+  template:
+    metadata:
+      labels:
+        app: topic-trainer
+    spec:
+      serviceAccountName: service-account
+      containers:
+      - name: topic-trainer
+        image: viditpawar/study-buddy-topic-trainer
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://host.docker.internal:5432/sb_topic_trainer
+        envFrom:
+        - configMapRef:
+            name: config-map
